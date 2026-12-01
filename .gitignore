@@ -2,10 +2,15 @@ __pycache__/
 .idea/
 .pytest_cache/
 .venv/
+venv/
 .vscode/
 .env
+.env.*
 temp.py
 test_temp.py
 allure-results
+allure-report/
+test-results/
+playwright-report/
 AGENTS.md
 PROJECT_STATE.md
