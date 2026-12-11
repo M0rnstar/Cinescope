@@ -1,4 +1,5 @@
 from models.user_data import UserData
+from models.movie_data import MovieDetailsResponse, MovieResponse
 import pytest
 import requests
 from sqlalchemy.orm import Session
@@ -175,11 +176,17 @@ def movie(super_admin, test_movie):
     assert response.status_code == 201, "Ошибка создания фильма"
 
     movie_data = response.json()
-    yield movie_data
-
-    response = movie_client.get_movie_by_id(movie_data["id"])
-    if response.status_code == 200:
-        movie_client.delete_movie(movie_data["id"])
+    try:
+        MovieResponse.model_validate(movie_data)
+        yield movie_data
+    finally:
+        if isinstance(movie_data, dict) and movie_data.get("id") is not None:
+            response = movie_client.get_movie_by_id(movie_data["id"])
+            if response.status_code == 200:
+                try:
+                    MovieDetailsResponse.model_validate(response.json())
+                finally:
+                    movie_client.delete_movie(movie_data["id"])
 
 
 @pytest.fixture

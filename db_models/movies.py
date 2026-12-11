@@ -1,5 +1,5 @@
 # movies.py
-from sqlalchemy import Column, String, Boolean, DateTime, Integer
+from sqlalchemy import Column, String, Boolean, DateTime, Integer, Float
 from sqlalchemy.orm import declarative_base
 from typing import Dict, Any
 
@@ -9,16 +9,16 @@ Base = declarative_base()
 class MovieDBModel(Base):
     __tablename__ = 'movies'
 
-    id = Column(Integer, primary_key=True)  # int в БД
-    name = Column(String)  # text в БД
-    price = Column(Integer)  # int в БД
-    description = Column(String)  # text в БД
-    image_url = Column(String)  # text в БД
-    location = Column(String)  # text в БД
-    published = Column(Boolean)  # bool в БД
-    genre_id = Column(Integer)  # int в БД
-    created_at = Column(DateTime)  # timestamp в БД
-    rating = Column(Integer)  # int в БД
+    id = Column(Integer, primary_key=True, nullable=False)  # int в БД
+    name = Column(String, nullable=False)  # text в БД
+    price = Column(Integer, nullable=False)  # int в БД
+    description = Column(String, nullable=False)  # text в БД
+    image_url = Column(String, nullable=True)  # text в БД
+    location = Column(String, nullable=False)  # text в БД
+    published = Column(Boolean, nullable=False)  # bool в БД
+    genre_id = Column(Integer, nullable=False)  # int в БД
+    created_at = Column(DateTime, nullable=False)  # timestamp в БД
+    rating = Column(Float, nullable=False)  # double precision в БД
 
     def to_dict(self) -> Dict[str, Any]:
         """Преобразование в словарь"""
